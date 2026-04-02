@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>700</width>
+    <height>620</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Playfair Cipher</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow {
+    background-color: #0d0d0d;
+}
+QWidget#centralwidget {
+    background-color: #0d0d0d;
+}
+QLabel#titleLabel {
+    color: #00ff99;
+    font-size: 22px;
+    font-weight: bold;
+    font-family: 'Courier New';
+    letter-spacing: 4px;
+}
+QLabel {
+    color: #cccccc;
+    font-family: 'Courier New';
+    font-size: 12px;
+}
+QLineEdit, QTextEdit {
+    background-color: #1a1a1a;
+    color: #00ff99;
+    border: 1px solid #00ff99;
+    border-radius: 4px;
+    padding: 6px;
+    font-family: 'Courier New';
+    font-size: 12px;
+}
+QLineEdit:focus, QTextEdit:focus {
+    border: 1px solid #00ffcc;
+}
+QPushButton {
+    background-color: #001a0d;
+    color: #00ff99;
+    border: 1px solid #00ff99;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-family: 'Courier New';
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+QPushButton:hover {
+    background-color: #00ff99;
+    color: #0d0d0d;
+}
+QPushButton:pressed {
+    background-color: #00cc7a;
+    color: #0d0d0d;
+}
+QPushButton#btnClear {
+    border-color: #ff4444;
+    color: #ff4444;
+}
+QPushButton#btnClear:hover {
+    background-color: #ff4444;
+    color: #0d0d0d;
+}
+QFrame#separator {
+    color: #00ff99;
+    background-color: #00ff99;
+}
+QGroupBox {
+    color: #00ff99;
+    font-family: 'Courier New';
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 6px;
+}
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_main">
+    <property name="spacing">
+     <number>12</number>
+    </property>
+    <property name="contentsMargins">
+     <number>20</number>
+     <number>16</number>
+     <number>20</number>
+     <number>16</number>
+    </property>
+
+    <!-- TITLE -->
+    <item>
+     <widget class="QLabel" name="titleLabel">
+      <property name="text">
+       <string>[ PLAYFAIR CIPHER ]</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+
+    <!-- SEPARATOR -->
+    <item>
+     <widget class="QFrame" name="separator">
+      <property name="frameShape">
+       <enum>QFrame::HLine</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Sunken</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: #00ff99; max-height: 1px;</string>
+      </property>
+     </widget>
+    </item>
+
+    <!-- KEY -->
+    <item>
+     <widget class="QGroupBox" name="groupKey">
+      <property name="title">
+       <string> Khóa mã (Key) </string>
+      </property>
+      <layout class="QHBoxLayout">
+       <property name="contentsMargins">
+        <number>12</number>
+        <number>14</number>
+        <number>12</number>
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="labelKey">
+         <property name="text">
+          <string>Nhập khóa:</string>
+         </property>
+         <property name="minimumWidth">
+          <number>90</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="inputKey">
+         <property name="placeholderText">
+          <string>Ví dụ: KEYWORD</string>
+         </property>
+         <property name="maxLength">
+          <number>25</number>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- PLAIN TEXT -->
+    <item>
+     <widget class="QGroupBox" name="groupPlain">
+      <property name="title">
+       <string> Văn bản gốc (Plaintext) </string>
+      </property>
+      <layout class="QVBoxLayout">
+       <property name="contentsMargins">
+        <number>12</number>
+        <number>14</number>
+        <number>12</number>
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QTextEdit" name="inputPlaintext">
+         <property name="placeholderText">
+          <string>Nhập văn bản cần mã hóa tại đây...</string>
+         </property>
+         <property name="minimumHeight">
+          <number>80</number>
+         </property>
+         <property name="maximumHeight">
+          <number>100</number>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- BUTTONS ENCRYPT / DECRYPT / CLEAR -->
+    <item>
+     <layout class="QHBoxLayout" name="layoutButtons">
+      <property name="spacing">
+       <number>12</number>
+      </property>
+      <item>
+       <spacer>
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size><width>40</width><height>20</height></size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnEncrypt">
+        <property name="text">
+         <string>▶  MÃ HÓA</string>
+        </property>
+        <property name="minimumWidth">
+         <number>140</number>
+        </property>
+        <property name="minimumHeight">
+         <number>36</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnDecrypt">
+        <property name="text">
+         <string>◀  GIẢI MÃ</string>
+        </property>
+        <property name="minimumWidth">
+         <number>140</number>
+        </property>
+        <property name="minimumHeight">
+         <number>36</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnClear">
+        <property name="text">
+         <string>✕  XÓA</string>
+        </property>
+        <property name="minimumWidth">
+         <number>100</number>
+        </property>
+        <property name="minimumHeight">
+         <number>36</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer>
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size><width>40</width><height>20</height></size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </item>
+
+    <!-- CIPHER TEXT OUTPUT -->
+    <item>
+     <widget class="QGroupBox" name="groupCipher">
+      <property name="title">
+       <string> Kết quả (Ciphertext / Plaintext) </string>
+      </property>
+      <layout class="QVBoxLayout">
+       <property name="contentsMargins">
+        <number>12</number>
+        <number>14</number>
+        <number>12</number>
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QTextEdit" name="outputText">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+         <property name="placeholderText">
+          <string>Kết quả sẽ hiển thị ở đây...</string>
+         </property>
+         <property name="minimumHeight">
+          <number>80</number>
+         </property>
+         <property name="maximumHeight">
+          <number>100</number>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- MATRIX DISPLAY -->
+    <item>
+     <widget class="QGroupBox" name="groupMatrix">
+      <property name="title">
+       <string> Ma trận Playfair (5×5) </string>
+      </property>
+      <layout class="QVBoxLayout">
+       <property name="contentsMargins">
+        <number>12</number>
+        <number>14</number>
+        <number>12</number>
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QTextEdit" name="outputMatrix">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+         <property name="placeholderText">
+          <string>Ma trận 5×5 sẽ hiển thị ở đây sau khi nhập khóa và mã hóa/giải mã...</string>
+         </property>
+         <property name="minimumHeight">
+          <number>100</number>
+         </property>
+         <property name="maximumHeight">
+          <number>120</number>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">font-size: 14px; letter-spacing: 6px; line-height: 1.8;</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- STATUS BAR AREA -->
+    <item>
+     <widget class="QLabel" name="labelStatus">
+      <property name="text">
+       <string>Trạng thái: Sẵn sàng.</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: #555555; font-size: 11px;</string>
+      </property>
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
